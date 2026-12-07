@@ -1,0 +1,583 @@
+/* شارات تحديد نوع الحساب في الهيدر */
+.role-badge {
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 12px; margin-right: 10px; font-weight: bold; vertical-align: middle;
+}
+.buyer-badge { background-color: rgba(79, 70, 229, 0.15); color: #4f46e5; }
+.seller-badge { background-color: rgba(29, 191, 115, 0.15); color: #1dbf73; }
+
+/* أزرار الهيدر الإضافية المتناسقة */
+.btn-nav-primary { background-color: #1dbf73; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+.btn-nav-primary:hover { background-color: #19a362; }
+.btn-nav-secondary { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.btn-nav-secondary:hover { background: var(--secondary-color); }
+
+/* شاشة اختيار الأدوار (مشتري / بائع) الكبيرة والفخمة */
+.role-selection-wrapper {
+    display: flex; flex-direction: column; gap: 15px; margin-top: 25px; width: 100%;
+}
+.role-btn {
+    display: flex; flex-direction: column; align-items: flex-start; text-align: right;
+    padding: 16px; border-radius: 8px; border: 2px solid var(--border-color);
+    background: var(--bg-color); cursor: pointer; transition: all 0.25s ease;
+}
+.role-btn span { font-size: 1.1rem; font-weight: bold; color: var(--text-color); margin-bottom: 4px; }
+.role-btn small { font-size: 0.8rem; color: gray; }
+.buyer-role-btn:hover { border-color: #4f46e5; background-color: rgba(79, 70, 229, 0.03); }
+.seller-role-btn:hover { border-color: #1dbf73; background-color: rgba(29, 191, 115, 0.03); }
+
+/* 📩 تنسيقات نافذة صندوق المراسلات الواردة (Inbox Modal UI) */
+.inbox-modal-content { max-width: 550px !important; width: 90% !important; border-radius: 12px !important; }
+.inbox-rooms-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; max-height: 380px; overflow-y: auto; }
+.inbox-room-row {
+    display: flex; align-items: center; gap: 15px; padding: 12px;
+    border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s; background: var(--card-bg);
+}
+.inbox-room-row:hover { background-color: var(--secondary-color); transform: scale(1.01); }
+.room-row-info { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+.room-subtitle { font-size: 0.75rem; color: gray; }
+
+/* 💬 صندوق الشات العائم الاحترافي */
+.chat-widget {
+    position: fixed; bottom: 20px; left: 20px; width: 360px; height: 460px;
+    background-color: var(--header-bg); border: 1px solid var(--border-color);
+    border-radius: 12px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; z-index: 3500; overflow: hidden; backdrop-filter: blur(10px);
+}
+.chat-header { background-color: #1dbf73; color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; }
+.chat-target-info { display: flex; align-items: center; gap: 10px; }
+.chat-target-info span { font-weight: bold; font-size: 0.95rem; }
+.close-chat-btn { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+.chat-messages-container { flex-grow: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: rgba(0,0,0,0.01); }
+
+/* فقاعات رسائل الشات الحية والمتقاطعة مع الحاويات والصور */
+/* ترتيب الحاوية الرئيسية للرسالة والصورة */
+.msg-wrapper { 
+    display: flex; 
+    align-items: flex-end; /* لجعل الصورة في مستوى أسفل الرسالة */
+    gap: 8px; 
+    width: 100%; 
+}
+
+/* رسائلك: صورتك على اليمين والرسالة لليسار */
+.msg-sent-wrapper { flex-direction: row-reverse; } 
+
+/* رسائل الطرف الآخر: صورته على اليسار والرسالة لليمين */
+.msg-received-wrapper { flex-direction: row; } 
+
+/* تصميم صورة المرسل الدائرية */
+.msg-avatar { 
+    width: 28px; 
+    height: 28px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    background: white;
+}
+
+/* تصميم فقاعة الرسالة (بشكل الإشعارات) */
+.msg-bubble { 
+    max-width: 75%; 
+    padding: 10px 14px; 
+    border-radius: 16px; /* زوايا دائرية ناعمة */
+    font-size: 0.9rem; 
+    line-height: 1.4; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 3px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); /* ظل خفيف لتبدو بارزة */
+}
+
+.msg-sent { 
+    background-color: #1dbf73; 
+    color: white; 
+    border-bottom-right-radius: 4px; /* زاوية حادة من جهة صورتك */
+}
+
+.msg-received { 
+    background-color: var(--secondary-color); 
+    color: var(--text-color); 
+    border-bottom-left-radius: 4px; /* زاوية حادة من جهة صورة الطرف الآخر */
+}
+
+/* تنسيق وقت الرسالة */
+.msg-time { font-size: 0.7rem; opacity: 0.7; }
+.msg-sent .msg-time { text-align: left; }
+.msg-received .msg-time { text-align: right; }
+
+.chat-empty-status { text-align: center; color: gray; font-size: 0.85rem; margin: auto; padding: 20px; }
+
+.chat-send-form { padding: 10px; display: flex; gap: 8px; border-top: 1px solid var(--border-color); background: var(--header-bg); }
+#chat-input { flex-grow: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--text-color); outline: none; font-size: 0.9rem; }
+.btn-send-msg { background: #1dbf73; border: none; width: 38px; height: 38px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+
+/* الفلاتر والشبكة العامة ومظهر الكروت الاحترافي */
+.categories-bar { display: flex; justify-content: center; gap: 20px; padding: 12px 2rem; border-top: 1px solid var(--border-color); background-color: var(--header-bg); overflow-x: auto; }
+.categories-bar span { font-size: 0.9rem; color: gray; cursor: pointer; transition: color 0.2s; white-space: nowrap; }
+.categories-bar span:hover { color: #1dbf73; font-weight: bold; }
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 2rem; max-width: 1200px; margin: 0 auto; }
+.gig-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; transition: transform 0.2s, box-shadow 0.3s; display: flex; flex-direction: column; position: relative; cursor: pointer; }
+.gig-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.gig-image-wrapper { position: relative; width: 100%; height: 160px; }
+.gig-image { width: 100%; height: 100%; object-fit: cover; }
+.wishlist-icon { position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, 0.9); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10; }
+.top-badge { position: absolute; top: 10px; right: 10px; background-color: #ffb33e; color: #000; font-weight: bold; font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; }
+.gig-content { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+.gig-owner-info { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.gig-owner-avatar { width: 24px; height: 24px; border-radius: 50%; background: #eee; }
+.gig-owner-name { font-size: 0.85rem; font-weight: bold; color: var(--text-color); }
+.gig-title { font-size: 0.95rem; color: var(--text-color); margin-bottom: 12px; line-height: 1.5; font-weight: 600; flex-grow: 1; }
+.gig-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; }
+.gig-rating { font-size: 0.9rem; font-weight: bold; color: #ffb33e; }
+.gig-rating span { color: gray; font-weight: normal; font-size: 0.8rem; }
+.gig-price-box { text-align: left; }
+.gig-price-label { font-size: 0.75rem; color: gray; display: block; }
+.gig-price { font-size: 1.1rem; font-weight: bold; color: var(--text-color); }
+.btn-delete { background-color: #dc3545; color: white; border: none; padding: 10px; cursor: pointer; font-weight: bold; width: 100%; display: none; }
+.admin-mode-on .btn-delete { display: block; }
+
+.price-filter-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.price-filter-container span { font-size: 0.9rem; font-weight: bold; }
+.btn-price-filter { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; }
+.btn-price-filter.active { background: #1dbf73; color: white; border-color: #1dbf73; font-weight: bold; }
+
+.top-rated-section { background-color: rgba(255, 179, 62, 0.03); padding: 2rem 0; margin-top: 10px; }
+.section-title { text-align: center; margin-bottom: 15px; }
+.section-title h3 { font-size: 1.4rem; font-weight: 800; color: var(--text-color); }
+.section-divider { border: 0; height: 1px; background: var(--border-color); margin: 2rem 0; }
+
+.detail-modal-content { max-width: 850px !important; width: 95% !important; border-radius: 12px !important; max-height: 90vh; overflow-y: auto; }
+.detail-header { margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+.detail-category { font-size: 0.8rem; background: var(--secondary-color); padding: 4px 10px; border-radius: 15px; color: gray; }
+.detail-header h2 { font-size: 1.5rem; margin-top: 10px; font-weight: 800; }
+.detail-owner-strip { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.detail-rating { color: #ffb33e; font-weight: bold; margin-right: auto; }
+.detail-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 25px; }
+.detail-main-image { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }
+.detail-main-content h4 { font-size: 1.1rem; margin: 15px 0 8px; color: #1dbf73; font-weight: 700; }
+.detail-description { font-size: 0.95rem; line-height: 1.7; text-align: justify; }
+.price-card { background: var(--bg-color); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; position: sticky; top: 10px; }
+.price-card-label { font-size: 0.8rem; color: gray; }
+.price-card-amount { font-size: 2rem; font-weight: 800; margin: 5px 0; color: var(--text-color); }
+.price-card-note { font-size: 0.75rem; color: #1dbf73; margin-bottom: 15px; }
+
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+.modal-content { background-color: var(--header-bg); color: var(--text-color); padding: 30px; border-radius: 8px; width: 90%; max-width: 460px; position: relative; }
+.close-btn { position: absolute; left: 20px; top: 15px; font-size: 26px; cursor: pointer; color: gray; }
+#add-gig-form, #admin-login-form { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+#add-gig-form input, #admin-login-form input, #add-gig-form textarea { padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--text-color); }
+.login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.login-box { background-color: var(--header-bg); padding: 40px; border-radius: 8px; text-align: center; max-width: 420px; width: 90%; box-shadow: var(--shadow-lg); }
+.auth-buttons { display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 20px;}
+.btn-guest { width: 100%; padding: 12px; border: 1px solid var(--border-color); background: transparent; color: var(--text-color); cursor: pointer; border-radius: 4px; font-weight: bold;}
+.divider { color: gray; font-size: 0.85rem; }
+
+@media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; } .chat-widget { width: 100%; height: 100%; bottom: 0; left: 0; border-radius: 0; } }
+/* =========================================================================
+   🏪 صفحة بروفايل البائع - Profile Modal
+   ========================================================================= */
+
+/* الموديل الخارجي */
+#seller-profile-modal .modal-content {
+    max-width: 820px !important;
+    width: 95% !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px !important;
+    padding: 0 !important;
+}
+
+/* هيرو البروفايل */
+.profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(236,72,153,0.08));
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-avatar-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    background: var(--secondary-color);
+    object-fit: cover;
+}
+
+.profile-online-dot {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    color: #1dbf73;
+    font-size: 14px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    line-height: 1;
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.profile-email {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-skill-tag {
+    background: rgba(79,70,229,0.1);
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* شريط الإحصائيات */
+.profile-stats-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* أزرار الأكشن */
+.profile-actions {
+    padding: 15px 30px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.btn-profile-chat {
+    background: #1dbf73;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-profile-chat:hover {
+    background: #19a362;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(29,191,115,0.3);
+}
+
+.profile-own-badge {
+    background: rgba(79,70,229,0.1);
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* قسم الخدمات */
+.profile-gigs-section {
+    padding: 20px 30px 30px;
+}
+
+.profile-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--text-color);
+}
+
+.profile-gigs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.profile-gig-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-gig-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.profile-gig-img-wrap {
+    position: relative;
+    height: 130px;
+}
+
+.profile-gig-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-gig-category {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+}
+
+.profile-gig-info {
+    padding: 12px;
+}
+
+.profile-gig-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.profile-gig-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-gig-rating {
+    font-size: 0.82rem;
+    color: #ffb33e;
+    font-weight: 700;
+}
+
+.profile-gig-rating small {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.profile-gig-price {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+/* حالة التحميل */
+.profile-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    gap: 16px;
+    color: var(--text-muted);
+}
+
+.profile-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.profile-no-gigs {
+    grid-column: 1/-1;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+}
+
+@media (max-width: 600px) {
+    .profile-hero { flex-direction: column; text-align: center; }
+    .profile-skills { justify-content: center; }
+    .profile-gigs-grid { grid-template-columns: 1fr 1fr; }
+    .profile-stats-bar { gap: 10px; padding: 15px; }
+}
+
+/* رابط اسم البائع القابل للضغط */
+.seller-link {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.seller-link:hover {
+    color: var(--primary-color) !important;
+    text-decoration: underline;
+}
+
+/* ─── نظام التقييم بالنجوم ─────────────────────────────── */
+.rating-widget {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.star-btn {
+    font-size: 1.7rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+    user-select: none;
+    line-height: 1;
+}
+
+.star-btn:hover {
+    transform: scale(1.25);
+}
+
+.rating-widget.rated p {
+    font-weight: 600;
+}
+
+/* ─── زر مشاركة الخدمة داخل الكرت ──────────────────────── */
+.btn-share-card {
+    background: transparent;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.btn-share-card:hover {
+    border-color: var(--primary-color, #1dbf73);
+    background: rgba(29, 191, 115, 0.08);
+}
+
+[data-theme="dark"] .btn-share-card {
+    border-color: #444;
+    color: #eee;
+}
+/* تأثيرات أزرار التبديل الرئيسية للمنشورات */
+.main-toggle-tabs button {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    transition: all 0.25s ease;
+}
+
+.main-toggle-tabs button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* بطاقة المنشور داخل الشبكة */
+.post-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* تجاوب شبكة صور المعرض داخل المنشور */
+.post-gallery img {
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.post-gallery img:hover {
+    opacity: 0.9;
+}
+/* 🛡️ نظام شارات التوثيق والإنجاز الجديد ⚡ */
+.badges-wrapper {
+    display: inline-flex;
+    gap: 4px;
+    vertical-align: middle;
+    margin-right: 6px;
+    flex-wrap: wrap;
+}
+
+.achievement-badge {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* شارة موثق - باللون الأخضر المريح */
+.badge-verified {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* شارة سريع الرد - باللون البرتقالي/الأصفر المشع */
+.badge-fast {
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* شارة بائع متميز - باللون الوردي الاحترافي للمنصة */
+.badge-top-rated {
+    background-color: rgba(236, 72, 153, 0.12);
+    color: #ec4899;
+    border: 1px solid rgba(236, 72, 153, 0.25);
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "سأقوم ببرمجة لعبة 3D زومبي متكاملة باستخدام Godot 4 و GDScript",
+    "owner": "محمود عبدالله",
+    "price": 150,
+    "rating": 4.9,
+    "reviews": 12,
+    "image": "https://images.unsplash.com/photo-1556438064-755255448651?auto=format&fit=crop&w=600&q=80",
+    "category": "تطوير ألعاب"
+  },
+  {
+    "id": 2,
+    "title": "تصميم وتطوير تطبيق موبايل احترافي بـ Flutter مع Null Safety",
+    "owner": "سارة الخالدي",
+    "price": 250,
+    "rating": 5.0,
+    "reviews": 34,
+    "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80",
+    "category": "تطبيقات هواتف"
+  },
+  {
+    "id": 3,
+    "title": "تصميم موقع ويب تعريفي متجاوب باستخدام HTML5 و CSS3",
+    "owner": "طارق حداد",
+    "price": 80,
+    "rating": 4.7,
+    "reviews": 8,
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
+    "category": "تطوير ويب"
+  }
+]

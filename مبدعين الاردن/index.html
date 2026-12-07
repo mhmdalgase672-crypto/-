@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta name="google-adsense-account" content="ca-pub-9602518073921858">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة Jordan Creatives - الوجهة الأولى لدعم ومشاركة أعمال المستقلين والمبدعين في الأردن. أمن، سريع، وبدعم محلي.">
+    <meta name="keywords" content="عمل حر, الأردن, مستقلين, تصميم, برمجة, تسويق, Jordan Creatives">
+    <meta name="author" content="Jordan Creatives Team">
+    
+    <meta property="og:title" content="Jordan Creatives | منصة العمل الحر الأردنية">
+    <meta property="og:description" content="أنجز أعمالك عبر أفضل المستقلين في الأردن. سوق خدمات آمن وسريع.">
+    <meta property="og:image" content="images/og-thumbnail.jpg">
+    <meta property="og:type" content="website">
+
+    <title>Jordan Creatives | منصة العمل الحر الاحترافية</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components_cards.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* لون خلفية مريح جداً للعين */
+            color: #212529;
+        }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9602518073921858"
+     crossorigin="anonymous"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+    <div id="login-overlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="login-box" id="auth-step-1">
+            <h2 id="auth-title">🇯🇴 منصة Jordan Creatives</h2>
+            <p>سجل دخولك الآن للوصول إلى مجتمع العمل الحر الأردني:</p>
+            <div class="auth-buttons">
+                <div id="google-login-btn"></div>
+                <div class="divider" role="separator">أو</div>
+                <button id="guest-login-btn" class="btn-guest">👤 تصفح سريع كضيف</button>
+            </div>
+        </div>
+        
+        <div class="login-box" id="auth-step-2" style="display: none;">
+            <h2>👤 اختر نوع حسابك</h2>
+            <p>كيف تود استخدام المنصة اليوم؟ (يمكنك التبديل لاحقاً)</p>
+            <div class="role-selection-wrapper">
+                <button class="role-btn buyer-role-btn" onclick="selectUserRole('buyer')" aria-label="سجل كمشتري">
+                    🛒 <span>أنا مشتري</span><small>ابحث عن مستقلين لتنفيذ مشاريعي</small>
+                </button>
+                <button class="role-btn seller-role-btn" onclick="selectUserRole('seller')" aria-label="سجل كبائع مستقل">
+                    💼 <span>أنا بائع (مستقل)</span><small>أريد عرض خدماتي وجني الأرباح</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar" aria-label="الملاحة الرئيسية">
+            <h1>Jordan Creatives <span id="global-role-badge" class="role-badge"></span></h1>
+            <div class="nav-controls">
+                <div class="search-wrapper">
+                    <input type="search" id="search-bar" placeholder="ابحث عن خدمات، مهارات..." aria-label="بحث في المنصة">
+                </div>
+                
+                <button id="inbox-btn" class="btn-nav-secondary" aria-label="الرسائل الواردة">
+                    📥 الرسائل <span id="inbox-count" style="display:none;" aria-hidden="true">🔴</span>
+                </button>
+                <button onclick="window.openMyOrders && window.openMyOrders()" class="btn-nav-secondary" aria-label="طلباتي" title="عرض طلباتي">
+                    📦 طلباتي
+                </button>
+                <button onclick="window.openReferralPanel && window.openReferralPanel()" class="btn-nav-secondary" aria-label="الإحالة" title="رابط إحالتك ورصيدك">
+                    🤝 الإحالة
+                </button>
+                <button id="open-form-btn" class="btn-nav-primary" style="display: none;">➕ أضف خدمة جديدة</button>
+                <button id="switch-role-btn" class="btn-nav-secondary">🔄 تبديل الحساب</button>
+                <button id="admin-toggle" class="btn-admin">🛡️ المسؤول</button>
+                <button id="theme-toggle" class="btn-theme" aria-label="تبديل الوضع الليلي">🌙 وضع ليلي</button>
+                <button id="open-post-modal-btn" class="btn-nav-secondary" style="display: none;">📝 منشور جديد</button>
+                
+                <div id="user-profile-widget" class="user-profile-widget"></div>
+            </div>
+        </nav>
+        
+        <div class="categories-bar" role="tablist" aria-label="تصنيفات الخدمات">
+            <span role="tab" onclick="filterByCategory('all')">كل الخدمات</span>
+            <span role="tab" onclick="filterByCategory('تطوير ألعاب')">تطوير ألعاب</span>
+            <span role="tab" onclick="filterByCategory('تطبيقات هواتف')">تطبيقات هواتف</span>
+            <span role="tab" onclick="filterByCategory('تطوير ويب')">تطوير ويب</span>
+            <span role="tab" onclick="filterByCategory('تصميم جرافيك')">تصميم جرافيك</span>
+            <span role="tab" onclick="filterByCategory('تسويق رقمي')">تسويق رقمي</span>
+            <span role="tab" data-category="audio">🎵 موسيقى وصوت</span>
+            <span role="tab" data-category="writing">✍️ كتابة وترجمة</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="main-toggle-tabs" style="display: flex; gap: 15px; margin: 20px 0; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+            <button id="view-gigs-tab" class="btn-nav-primary" style="background: var(--primary-gradient);">💼 الخدمات المتاحة</button>
+            <button id="view-projects-tab" class="btn-nav-secondary">📌 لوحة المشاريع المطلوبة</button> <button id="view-posts-tab" class="btn-nav-secondary">🖼️ معرض الأعمال والمنشورات</button>
+            <button id="public-chat-btn" class="btn-nav-secondary">💬 الشات العام</button>
+        </div>
+
+        <div id="gigs-section-view">
+            <section class="hero text-center">
+                <h2 id="hero-title">أنجز أعمالك عبر أفضل المستقلين في الأردن</h2>
+                <p>سوق خدمات آمن، سريع، وبدعم محلي متكامل.</p>
+                
+                <div class="price-filter-container" aria-label="فلترة حسب الميزانية">
+                    <span>الميزانية:</span>
+                    <button class="btn-price-filter active" onclick="filterByPrice('all', this)">الكل</button>
+                    <button class="btn-price-filter" onclick="filterByPrice('under-50', this)">أقل من $50</button>
+                    <button class="btn-price-filter" onclick="filterByPrice('50-150', this)">$50 - $150</button>
+                    <button class="btn-price-filter" onclick="filterByPrice('above-150', this)">أكثر من $150</button>
+                </div>
+            </section>
+
+            <section class="top-rated-section" aria-labelledby="top-rated-heading">
+                <div class="section-title">
+                    <h3 id="top-rated-heading">🌟 الخدمات الأعلى تقييماً في الأردن</h3>
+                </div>
+                <div id="top-gigs-container" class="grid-container top-gigs-grid"></div>
+            </section>
+
+            <hr class="section-divider">
+
+            <section class="all-gigs-section" aria-labelledby="all-gigs-heading">
+                <div class="section-title">
+                    <h3 id="all-gigs-heading">💼 تصفح جميع الخدمات المتاحة</h3>
+                </div>
+                <div id="gigs-container" class="grid-container">
+                    <p class="loading-text">جاري مزامنة قاعدة البيانات السحابية الحية...</p>
+                </div>
+            </section>
+        </div>
+        <div id="projects-section-view" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h3>📌 مشاريع بانتظار مستقلين لتنفيذها</h3>
+                    <p style="color: var(--text-muted); margin: 5px 0 0 0;">تصفح المشاريع المتاحة وقدم عرضك الاحترافي فوراً.</p>
+                </div>
+                <button id="open-project-modal-btn" class="btn-nav-primary" style="background: #1dbf73; border: none; display: none;">➕ انشر مشروعاً جديداً</button>
+            </div>
+            
+            <div id="projects-container" class="grid-container">
+                <p class="loading-text" style="text-align: center; color: var(--text-muted);">جاري تحميل المشاريع الحية من قاعدة البيانات...</p>
+            </div>
+        </div>        
+        <div id="posts-section-view" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>🖼️ معرض أعمال ومشاركات المبدعين الأردنيين</h3>
+            </div>
+            <div id="posts-container">
+                <p style="text-align: center; color: var(--text-muted);">جاري تحميل منشورات المجتمع السحابي...</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="inbox-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content inbox-modal-content">
+            <button class="close-btn" id="close-inbox-modal-btn" aria-label="إغلاق">&times;</button>
+            <h3>📥 محادثاتك النشطة ومراسلات المشاريع</h3>
+            <div id="inbox-rooms-list" class="inbox-rooms-list"></div>
+        </div>
+    </div>
+
+    <div id="public-chat-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content" style="max-width: 500px; height: 80vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+            <div class="chat-header" style="background: var(--primary-gradient); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">🌍</span>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.1rem; font-family: 'Cairo', sans-serif;">ساحة النقاش العامة</h3>
+                        <small style="opacity: 0.8; font-size: 0.75rem;">دردشة حية مع جميع مبدعي الأردن</small>
+                    </div>
+                </div>
+                <button class="close-btn" id="close-public-chat-btn" style="color: white; background: transparent; border: none; font-size: 1.8rem; cursor: pointer;">&times;</button>
+            </div>
+            <div id="public-chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; background: var(--secondary-color); display: flex; flex-direction: column; gap: 10px;"></div>
+            <form id="public-chat-form" style="display: flex; gap: 8px; padding: 12px; background: var(--card-bg); border-top: 1px solid var(--border-color);">
+                <input type="text" id="public-chat-input" placeholder="اكتب رسالة للجميع هنا..." required style="flex: 1; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Cairo', sans-serif; background: var(--bg-color); color: var(--text-color);">
+                <button type="submit" style="background: #1dbf73; color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.2s;">إرسال</button>
+            </form>
+        </div>
+    </div>
+
+    <aside id="chat-widget" class="chat-widget" style="display: none;" aria-label="صندوق المحادثة">
+        <div class="chat-header">
+            <div class="chat-target-info">
+                <img id="chat-target-avatar" src="" alt="صورة المستقل" class="gig-owner-avatar">
+                <span id="chat-target-name">المستقل</span>
+            </div>
+            <button id="close-chat-btn" class="close-chat-btn" aria-label="إغلاق الشات">&times;</button>
+        </div>
+        <div id="chat-messages-container" class="chat-messages-container"></div>
+        <form id="chat-send-form" class="chat-send-form">
+            <input type="text" id="chat-input" placeholder="اكتب تفاصيل مشروعك أو استفسارك هنا..." required autocomplete="off">
+            <button type="submit" class="btn-send-msg" aria-label="إرسال">🚀</button>
+        </form>
+    </aside>
+
+    <div id="gig-detail-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content detail-modal-content">
+            <button class="close-btn" id="close-detail-modal-btn" aria-label="إغلاق">&times;</button>
+            <div id="gig-detail-body"></div>
+        </div>
+    </div>
+
+    <div id="admin-login-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" id="close-admin-modal-btn" aria-label="إغلاق">&times;</button>
+            <h3>🔐 لوحة حكم المسؤول الرئيسي</h3>
+            <form id="admin-login-form">
+                <input type="email" id="admin-email" placeholder="admin@jordan.com" required>
+                <input type="password" id="admin-password" placeholder="123456" required>
+                <button type="submit" class="btn-submit">دخول وسيط</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="creator-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal-btn" aria-label="إغلاق">&times;</button>
+            <h3>💼 نشر خدمة جديدة وتحديد سعرها</h3>
+            <form id="add-gig-form">
+                <input type="text" id="gig-title" placeholder="عنوان الخدمة (مثال: سأقوم ببرمجة موقع متكامل...)" required>
+                <input type="text" id="gig-category" placeholder="التصنيف (مثال: تطوير ويب)" required>
+                <input type="number" id="gig-price" placeholder="السعر المطلوب بالدولار ($)" required min="5">
+                <textarea id="gig-desc" placeholder="اكتب تفاصيل الخدمة والمهام وشروطك بشكل كامل واحترافي لتبهر المشترين..." rows="4" required></textarea>
+                
+                <div style="margin: 15px 0; text-align: right;">
+                    <label style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--text-color); font-weight: bold; display: block; margin-bottom: 8px;">🔗 روابط معاينة وتحميل العمل (مثل: رابط اللعبة، موقع المشروع، حساب GitHub):</label>
+                    <div id="gig-links-wrapper">
+                        <div class="gig-link-group" style="display: flex; gap: 8px; margin-bottom: 8px;">
+                            <input type="text" class="gig-link-title" placeholder="مثال: رابط تجربة اللعبة على Itch.io" style="flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Cairo', sans-serif;">
+                            <input type="url" class="gig-link-url" placeholder="https://..." style="flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Cairo', sans-serif;">
+                        </div>
+                    </div>
+                    <button type="button" id="add-more-gig-links-btn" style="background: transparent; color: #1dbf73; border: 1px dashed #1dbf73; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        ➕ أضف رابط آخر للمشروع
+                    </button>
+                </div>
+
+                <div style="margin: 15px 0; text-align: right;">
+                    <label style="font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--text-color); font-weight: bold; display: block; margin-bottom: 8px;">🖼️ غلاف وصور معرض أعمال اللعبة/الموقع (يمكنك اختيار حتى 4 صور معاً):</label>
+                    <input type="file" id="gig-image-input" accept="image/*" multiple style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;">
+                </div>
+                
+                <button type="submit" class="btn-submit">عرض الخدمة في السوق السحابي 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="seller-profile-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content" style="position:relative;">
+            <button class="close-btn" id="close-profile-modal-btn" aria-label="إغلاق">&times;</button>
+            <div id="profile-body"></div>
+        </div>
+    </div>
+
+    <div id="add-post-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" id="close-post-modal-btn" aria-label="إغلاق">&times;</button>
+            <h3>🖼️ نشر منشور / معرض أعمال</h3>
+            <form id="add-post-form">
+                <textarea id="post-desc" placeholder="اكتب تفاصيل مشروعك، تحديثات عملك، أو فكرتك الإبداعية هنا..." rows="4" required></textarea>
+                
+                <label style="font-size: 0.9rem; margin-top: 10px; display: block;">صور الأعمال (يمكنك اختيار حتى 4 صور):</label>
+                <input type="file" id="post-images-input" accept="image/*" multiple>
+                <div id="post-images-preview" style="display: flex; gap: 5px; margin-top: 5px;"></div>
+
+                <label style="font-size: 0.9rem; margin-top: 15px; display: block;">روابط الأعمال والبروفايل الخارجية (اختياري):</label>
+                <div id="post-links-wrapper">
+                    <div class="link-input-group" style="display: flex; gap: 5px; margin-bottom: 5px;">
+                        <input type="text" class="post-link-title" placeholder="عنوان الرابط (مثل: حسابي على GitHub)">
+                        <input type="url" class="post-link-url" placeholder="https://...">
+                    </div>
+                </div>
+                <button type="button" id="add-more-links-btn" class="btn-nav-secondary" style="font-size: 0.8rem; padding: 4px 8px; margin-top: 5px;">+ إضافة رابط آخر</button>
+
+                <button type="submit" class="btn-submit" style="margin-top: 20px; width: 100%;">📤 نشر المنشور في المعرض</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="العودة لأعلى">↑</button>
+<script src="js/app.js"></script>
+    <script src="js/fetch-creatives.js"></script>
+    <script src="js/seller-profile.js"></script>
+    <script src="js/rating-share.js"></script>
+    <script src="js/projects-bidding.js"></script> </body>
+<div id="project-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+    <div class="modal-content">
+        <button class="close-btn" id="close-project-modal-btn" aria-label="إغلاق">&times;</button>
+        <h3>📌 فتح باب تقديم العروض لمشروع جديد</h3>
+        <form id="add-project-form">
+            <input type="text" id="project-title" placeholder="عنوان المشروع (مثال: مطلوب مطور ألعاب لتصميم واجهة لعبة Godot)" required style="width:100%; padding:12px; margin-bottom:12px; border:1px solid var(--border-color); border-radius:8px; font-family:'Cairo'; font-size:0.95rem;">
+            
+            <select id="project-category" required style="width:100%; padding:12px; margin-bottom:12px; border:1px solid var(--border-color); border-radius:8px; font-family:'Cairo'; font-size:0.95rem;">
+                <option value="" disabled selected>اختر تصنيف المشروع</option>
+                <option value="تطوير ألعاب">تطوير ألعاب</option>
+                <option value="تطبيقات هواتف">تطبيقات هواتف</option>
+                <option value="تطوير ويب">تطوير ويب</option>
+                <option value="تصميم جرافيك">تصميم جرافيك</option>
+                <option value="تسويق رقمي">تسويق رقمي</option>
+            </select>
+            
+            <input type="number" id="project-budget" placeholder="الميزانية المقدرة بالدولار ($)" required min="5" style="width:100%; padding:12px; margin-bottom:12px; border:1px solid var(--border-color); border-radius:8px; font-family:'Cairo'; font-size:0.95rem;">
+            
+            <textarea id="project-desc" placeholder="اكتب وصفاً تفصيلياً للمشروع، المتطلبات التقنية، والمهام المطلوبة بدقة لجذب أفضل العروض..." rows="5" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid var(--border-color); border-radius:8px; font-family:'Cairo'; font-size:0.95rem; resize:vertical;"></textarea>
+            
+            <button type="submit" class="btn-submit" style="width:100%; padding:12px; background:#1dbf73; color:white; border:none; border-radius:8px; font-weight:bold; font-size:1rem; cursor:pointer;">نشر المشروع واستقبال العروض 🚀</button>
+        </form>
+    </div>
+</div>
+
+<div id="project-detail-modal" class="modal" role="dialog" aria-modal="true" style="display: none;">
+    <div class="modal-content" style="max-width: 750px;">
+        <button class="close-btn" id="close-project-detail-btn" aria-label="إغلاق">&times;</button>
+        <div id="project-detail-body"></div>
+    </div>
+</div>
+
+    <script src="js/weird-features.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/referral.js"></script>
+
+    <script>
+    // زر العودة لأعلى
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scroll-top-btn');
+        if (btn) {
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        }
+    });
+    </script>
+
+</body>
+</html>
